@@ -1,5 +1,9 @@
 # Unreleased
 
+## Bug Fixes
+
+- robot rendering: `iterate_list_chunked` with a two-level object path no longer fails with "Parent key ... is neither a list nor a dict" for items without the parent key (or with a null value); no file is rendered for them, as before 2.1.0.
+
 ## Other Changes
 
 - dependencies: update nac-yaml to 2.2.1: files in data directories are merged in sorted order.

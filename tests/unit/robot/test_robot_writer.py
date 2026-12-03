@@ -175,6 +175,18 @@ class TestChunkNestedObjects:
         assert [p["name"] for p in chunks[2]["services"]] == ["s3"]
         assert [e["name"] for e in chunks[2]["services"][0]["endpoints"]] == ["e5"]
 
+    @pytest.mark.parametrize("data", [{"name": "t1"}, {"name": "t1", "services": None}])
+    def test_nested_object_path_missing_parent_yields_no_chunks(
+        self, writer: RobotWriter, data: dict[str, Any]
+    ) -> None:
+        """A missing or null parent holds no objects to chunk."""
+        assert writer._chunk_nested_objects(data, "services.endpoints", 2) == []
+
+    def test_nested_object_path_scalar_parent_raises(self, writer: RobotWriter) -> None:
+        """A parent that is neither a list nor a dict is an error."""
+        with pytest.raises(ValueError, match="neither a list nor a dict"):
+            writer._chunk_nested_objects({"services": "x"}, "services.endpoints", 2)
+
 
 # ---------------------------------------------------------------------------
 # Filter and Jinja test directories (layers)

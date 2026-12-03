@@ -212,7 +212,11 @@ class RobotWriter:
             parent_key, child_key = path_parts
             parent = data.get(parent_key)
 
-            if isinstance(parent, dict):
+            if parent is None:
+                # A missing or null parent holds no objects, like an empty list
+                return []
+
+            elif isinstance(parent, dict):
                 return self._chunk_list_at_path(data, path_parts, chunk_size)
 
             elif isinstance(parent, list):
